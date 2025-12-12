@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeBattle - Contest Entry Portal</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #1f1c2c, #928dab);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .container {
+        width: 420px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 30px;
+        border-radius: 15px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        color: white;
+        text-align: center;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    .logo {
+        width: 120px;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    label {
+        text-align: left;
+        display: block;
+        margin-top: 15px;
+        font-size: 15px;
+        font-weight: 400;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: none;
+        margin-top: 5px;
+        outline: none;
+        font-size: 15px;
+    }
+
+    button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background: #ffca28;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffb300;
+        transform: scale(1.03);
+    }
+
+    .error {
+        color: #ff6b6b;
+        font-size: 14px;
+        text-align: left;
+        margin-top: 5px;
+    }
+
+    .success {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #00e676;
+    }
+
+    .banner-img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Top Image -->
+    <img src="https://i.ibb.co/ZBJ8hCQ/coding-banner.jpg" class="banner-img">
+
+    <!-- Logo -->
+    <img src="https://i.ibb.co/XVBFz7j/code-icon.png" class="logo">
+    
+    <h2>CodeBattle Entry Form</h2>
+
+    <form id="entryForm">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+        <div id="nameError" class="error"></div>
+
+        <label>Programming Language:</label>
+        <select id="language">
+            <option value="">Select Language</option>
+            <option>C</option>
+            <option>C++</option>
+            <option>Python</option>
+            <option>Java</option>
+            <option>JavaScript</option>
+        </select>
+        <div id="langError" class="error"></div>
+
+        <label>Experience (in years):</label>
+        <input type="number" id="experience">
+        <div id="expError" class="error"></div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="successMessage" class="success"></p>
+
+</div>
+
+<script>
+    const form = document.getElementById('entryForm');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        let name = document.getElementById('name').value.trim();
+        let language = document.getElementById('language').value;
+        let exp = document.getElementById('experience').value.trim();
+
+        let valid = true;
+
+        document.getElementById('nameError').innerText = "";
+        document.getElementById('langError').innerText = "";
+        document.getElementById('expError').innerText = "";
+        document.getElementById('successMessage').innerText = "";
+
+        if (name === "") {
+            document.getElementById('nameError').innerText = "Please enter your name.";
+            valid = false;
+        }
+
+        if (language === "") {
+            document.getElementById('langError').innerText = "Choose a programming language.";
+            valid = false;
+        }
+
+        if (exp === "" || exp < 0) {
+            document.getElementById('expError').innerText = "Enter valid experience.";
+            valid = false;
+        }
+
+        if (valid) {
+            document.getElementById('successMessage').innerText = 
+                "🎉 Entry Submitted Successfully!";
+            form.reset();
+        }
+    });
+</script>
+
+</body>
+</html>
